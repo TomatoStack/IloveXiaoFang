@@ -433,7 +433,7 @@ pages.account=()=>{const u=me(),mine=S.acts.filter(a=>a.u===u.name).length,got=[
  $('#pv').onclick=()=>{previewParty=!previewParty;confetti();go('home')};
  $('#cp').onsubmit=async e=>{e.preventDefault();const f=e.target,o=$('#old').value,n=$('#nw').value;if(n.length<6)return toast('Password needs 6 or more characters.');if(n!==$('#nw2').value)return toast('The new passwords don’t match.');
   if((await sb.auth.signInWithPassword({email:mail(u.name),password:o})).error)return toast('Current password is wrong.');
-  if((await sb.auth.updateUser({password:n})).error)return toast('Could not change the password.');f.reset();toast('Password changed 🩷')};
+  const {error:ce}=await sb.auth.updateUser({password:n,current_password:o});if(ce)return toast('Could not change the password: '+ce.message);f.reset();toast('Password changed 🩷')};
  $('#out').onclick=async()=>{await sb.auth.signOut();S.me=null;known=new Set();stopSong();music();login(false)}};
 
 function render(){if(!S.me)return login(false);if(me().role==='fang'&&['message','decorate','crown','game','quiz'].includes(view))view='home';(pages[view]||pages.home)()}
