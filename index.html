@@ -132,8 +132,8 @@ S.quizzes=[];
 try{S.muted=localStorage.getItem(KEY+'-muted')==='1'}catch(e){}
 
 /* ====== PASTE YOUR TWO SUPABASE VALUES HERE ====== */
-const SB_URL='PASTE_PROJECT_URL';
-const SB_KEY='PASTE_PUBLISHABLE_KEY';
+const SB_URL='https://buhmkfqgdgvadrovjnzl.supabase.co';
+const SB_KEY='sb_publishable_hlCE3bM3N-NC7PCVv_4s3w_Wx1UIltc';
 /* ================================================= */
 const ready=SB_URL.startsWith('https://')&&!SB_KEY.startsWith('PASTE')&&!!window.supabase;
 const sb=ready?window.supabase.createClient(SB_URL,SB_KEY):null;
