@@ -278,7 +278,7 @@ function login(reg){$('#app').innerHTML=`<div class="center" style="margin-top:1
   if(!/^[A-Za-z0-9._-]{1,24}$/.test(n))return sad('Use only letters, numbers, . _ - in the username.');
   if(reg&&p.length<6)return sad('Password needs 6 or more characters.');
   const {data,error}=reg?await sb.auth.signUp({email:mail(n),password:p,options:{data:{username:n}}}):await sb.auth.signInWithPassword({email:mail(n),password:p});
-  if(error||!data.session)return sad(reg?(error&&/already/i.test(error.message)?'That username is taken.':'Could not create the account.'):'Wrong username or password.');
+  if(error||!data.session)return sad(reg?(error&&/already/i.test(error.message)?'That username is taken.':(alert(error?error.message:'Confirm email is still ON'),'Could not create the account.')):'Wrong username or password.');
   S.muted=false;enter(data.session)}}
 
 /* ---------- stats ---------- */
