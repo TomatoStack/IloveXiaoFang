@@ -362,11 +362,16 @@ function editor(kind){const crown=kind==='crown';const set=crown?CROWN:[...FLOWE
  draw()}
 let dl=null;
 if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>dl=d).catch(()=>{});
-async function download(url){const name='xiao-fang.png';const fallback=()=>modal(`<p>Press and hold the picture to save it.</p><img src="${url}" alt="Your finished picture">`,[['Home','main',()=>go('home')]]);
- try{const blob=await new Promise(ok=>{const b=atob(url.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);ok(new Blob([a],{type:'image/png'}))});
-  if(dl){await dl.save({filename:name,data:blob});go('home');toast('Saved 🩷')}
-  else if(window.claude){fallback()}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();go('home')}}catch(e){fallback()}}
+async function download(url){const name='xiao-fang-'+Date.now()+'.png';
+ /* this screen stays open, so there is always a way to save the picture */
+ const show=()=>modal(`<h2>Your picture 🌸</h2><img src="${url}" alt="Your finished picture"><p><a href="${url}" download="${name}">Tap here to save it</a></p><p class="muted">If nothing happens, press and hold the picture and choose save. Inside Messenger, Instagram or WeChat, open this site in Chrome or Safari first.</p>`,[['Home','main',()=>go('home')]]);
+ try{const b=atob(url.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  const blob=new Blob([u],{type:'image/png'});
+  if(dl){await dl.save({filename:name,data:blob});go('home');return toast('Saved 🩷')}
+  const file=new File([blob],name,{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){show();await navigator.share({files:[file]});return}
+  show();if(!window.claude){const l=document.createElement('a'),o=URL.createObjectURL(blob);l.href=o;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(o),60000)}
+ }catch(e){if(e.name!=='AbortError')show()}}
 
 /* ---------- game ---------- */
 pages.game=()=>{shell(back('Evil vegetables!')+`<div class="card"><p>Tap each vegetable before it reaches Xiao Fang the rat.</p><canvas id="g" width="600" height="800" aria-label="Game area"></canvas><div class="row" style="justify-content:center;margin-top:10px"><button class="main" id="start">▶ Start</button><button id="pause">⏸ Pause</button></div></div>`);
