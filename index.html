@@ -91,7 +91,12 @@ input,textarea,select{background:#fffaf2;border-color:#c9808a}
 #toast{border:2px solid #d9a23f}
 canvas{border:2px solid #5a2e2c}
 </style>
-<div id="app"></div>
+<div id="app"><p id="boot" style="text-align:center;padding:40px 16px">Loading… 🩷<br><small>If this stays for more than a minute, reload the page. If it still stays, send a screenshot of this screen to whoever shared the link.</small></p></div>
+<script>
+/* plain old JavaScript, so even old browsers can show what went wrong */
+window.onerror=function(m,src,line){var b=document.getElementById('boot');if(b){var p=document.createElement('p');p.textContent='Problem: '+m+' (line '+line+') — '+navigator.userAgent;b.appendChild(p)}};
+document.addEventListener('DOMContentLoaded',function(){if(document.getElementById('boot'))window.onerror('The page could not finish starting','',0)});
+</script>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="modal" role="dialog" aria-modal="true"><div class="card" id="mbox"></div></div>
 
